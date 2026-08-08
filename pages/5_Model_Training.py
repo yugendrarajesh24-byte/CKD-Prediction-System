@@ -6,11 +6,11 @@ st.set_page_config(page_title="Model Training", page_icon="🤖", layout="wide")
 
 st.title("🤖 Model Training")
 
-if st.session_state.prepared_data is None:
-    st.warning("Please run preprocessing before training models.")
-    st.stop()
+prepared = st.session_state.get("prepared_data")
 
-prepared = st.session_state.prepared_data
+if prepared is None:
+    st.warning("Please upload and preprocess a dataset first.")
+    st.stop()
 X_train = prepared["X_train"]
 X_test = prepared["X_test"]
 y_train = prepared["y_train"]
