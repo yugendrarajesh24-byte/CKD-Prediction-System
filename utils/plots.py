@@ -27,7 +27,7 @@ def plot_correlation_heatmap(df: pd.DataFrame):
     numeric_df = df.select_dtypes(include=["number"])
     if numeric_df.empty:
         return go.Figure()
-    corr = numeric_df.corr(numeric_range=4)
+    corr = numeric_df.corr(numeric_only=True)
     fig = px.imshow(corr, title="Correlation Heatmap")
     return fig
 
