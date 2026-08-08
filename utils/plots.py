@@ -41,9 +41,24 @@ def plot_feature_importance(model, feature_names):
     return px.bar(title="Feature importance unavailable for this model")
 
 
-def plot_confusion_matrix(cm):
-    labels = ["Negative", "Positive"]
-    fig = px.imshow(cm, x=labels, y=labels, text_auto=True, title="Confusion Matrix")
+def plot_confusion_matrix(cm, labels):
+    fig = go.Figure(
+        data=go.Heatmap(
+            z=cm,
+            x=labels,
+            y=labels,
+            text=cm,
+            texttemplate="%{text}",
+            colorscale="Blues"
+        )
+    )
+
+    fig.update_layout(
+        title="Confusion Matrix",
+        xaxis_title="Predicted",
+        yaxis_title="Actual"
+    )
+
     return fig
 
 
