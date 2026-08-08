@@ -9,22 +9,40 @@ def compute_metrics(y_true, y_pred, probabilities=None):
 
     try:
         metrics["precision"] = round(
-            float(precision_score(y_true, y_pred, zero_division=0)), 4
-        )
+    float(precision_score(
+        y_true,
+        y_pred,
+        average="weighted",
+        zero_division=0
+    )),
+    4
+)
     except Exception:
         metrics["precision"] = 0.0
 
     try:
         metrics["recall"] = round(
-            float(recall_score(y_true, y_pred, zero_division=0)), 4
-        )
+    float(recall_score(
+        y_true,
+        y_pred,
+        average="weighted",
+        zero_division=0
+    )),
+    4
+)
     except Exception:
         metrics["recall"] = 0.0
 
     try:
-        metrics["f1"] = round(
-            float(f1_score(y_true, y_pred, zero_division=0)), 4
-        )
+       metrics["f1"] = round(
+    float(f1_score(
+        y_true,
+        y_pred,
+        average="weighted",
+        zero_division=0
+    )),
+    4
+)
     except Exception:
         metrics["f1"] = 0.0
 
