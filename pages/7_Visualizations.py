@@ -28,7 +28,10 @@ if st.session_state.prepared_data is not None and st.session_state.model_results
     st.plotly_chart(plot_missing_values(df), use_container_width=True)
     st.plotly_chart(plot_correlation_heatmap(df), use_container_width=True)
     st.plotly_chart(plot_feature_importance(result["model"], st.session_state.prepared_data["metadata"]["feature_names"]), use_container_width=True)
-    st.plotly_chart(plot_confusion_matrix(result["metrics"]["confusion_matrix"]), use_container_width=True)
+    st.plotly_chart(
+    plot_confusion_matrix(result["metrics"]["confusion_matrix"]),
+    width="stretch"
+)
     if st.session_state.last_prediction is not None:
         st.plotly_chart(plot_prediction_probability([st.session_state.last_prediction["probability"]]), use_container_width=True)
 else:
